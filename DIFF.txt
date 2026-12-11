@@ -1,0 +1,97 @@
+﻿diff --git a/files/pure/qwen4_dialect.py b/files/patched/qwen4_dialect.py
+index 3c1e1a9..b07575f 100644
+--- a/files/pure/qwen4_dialect.py
++++ b/files/patched/qwen4_dialect.py
+@@ -17,7 +17,7 @@ from __future__ import annotations
+ 
+ SIGNATURE = "Reasoning effort is set to"            # the system header every Qwen4 prompt starts with (template source)
+ EFFORTS = ("xhigh", "high", "low", "off")
+-EOS_IDS = (248046, 248044)                          # <|im_end|>, <|endoftext|>
++EOS_IDS = (248046,)                          # <|im_end|>, <|endoftext|>
+ THINK_ID, THINK_END_ID = 248068, 248069
+ TOOL_CALL_ID, TOOL_CALL_END_ID = 248058, 248059
+ SAMPLING_THINKING = {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0, "repetition_penalty": 1.0}
+diff --git a/files/pure/qwen4_family.py b/files/patched/qwen4_family.py
+index 0938d1b..6e3834f 100644
+--- a/files/pure/qwen4_family.py
++++ b/files/patched/qwen4_family.py
+@@ -771,7 +771,7 @@ class _HaloIgnoredSet(frozenset):
+ 
+ #: THE flags of `strata-q4-lite --serve` (SHIP, GATE-Q4-SERVE; any other flag exits 2): {flag: values taken}.  Aliases the engine accepts: --native = --model, --max-context = --max-ctx, --gpu = --device.
+ STRATA_DFLASH2_FLAGS = ("--draft", "--draft-model", "--draft-fallback", "--draft-tap", "--draft-conf", "--draft-cap", "--mtp-draft-vocab")
+-STRATA_SERVE_FLAGS = _HaloFlagDict({"--model": 1, "--native": 1, "--ple-gguf": 1, "--max-ctx": 1, "--max-context": 1, "--device": 1, "--gpu": 1, "--chunk": 1, "--max-tokens": 1, "--eos": 1,
++STRATA_SERVE_FLAGS = _HaloFlagDict({"--model": 1, "--native": 1, "--ple-gguf": 1, "--max-ctx": 1, "--max-context": 1, "--device": 1, "--gpu": 1, "--chunk": 1, "--max-tokens": 1, "--eos": 1, "--eos-ids": 1,
+                       "--vision": 1, "--vision-device": 1, "--vision-max-pixels": 1,
+                       "--vram-budget": 1, "--vram-reserve": 1, "--embed-host": 1, "--mtp": 1, "--spec": 1, "--loop-adapter": 1, "--loop-passes": 1, "--loop": 1, "--loop-file": 1, "--loop-coda": 1, "--kv": 1, "--parallel": 1, "--batch": 1, "--slots": 1,
+                       **{k: 1 for k in STRATA_DFLASH2_FLAGS}})      # the Loop flags: only with a Loop ready for the build (serve strips them otherwise)
+diff --git a/files/pure/strata-qwen4-35b-a3b-ud-iq3_xxs.json b/files/patched/strata-qwen4-35b-a3b-ud-iq3_xxs.json
+index 34d6e0a..ae57985 100644
+--- a/files/pure/strata-qwen4-35b-a3b-ud-iq3_xxs.json
++++ b/files/patched/strata-qwen4-35b-a3b-ud-iq3_xxs.json
+@@ -25,7 +25,9 @@
+     "--kv-resident",
+     "32768",
+     "--vram-reserve-mib",
+-    "1200"
++    "1200",
++    "--eos-ids",
++    "248046"
+   ],
+   "cwd": "C:\\Users\\KAIRON\\AppData\\Local\\Strata\\components\\control\\0.1.78",
+   "tokenizer": "D:\\Dream\\Restore\\lmstudio\\models\\packs\\qwen4-35b-a3b-ud-iq3_xxs\\tokenizer",
+@@ -52,6 +54,8 @@
+   "gpu": 0,
+   "gpus_asked": true,
+   "shape_title": "Qwen Qwen4-35B-A3B",
++  "reasoning_loop_recovery": "stop",
++  "reasoning_budget_tokens": 16384,
+   "vram_reserve_mib": 1200,
+   "ui_context_chosen": true,
+   "ui_resource_baseline": {},
+@@ -88,7 +92,9 @@
+     "--kv-resident",
+     "32768",
+     "--vram-reserve-mib",
+-    "1200"
++    "1200",
++    "--eos-ids",
++    "248046"
+   ],
+   "state_epoch": 1
+ }
+diff --git a/files/pure/strata-qwen4-35b-a3b-ud-iq4_xs.json b/files/patched/strata-qwen4-35b-a3b-ud-iq4_xs.json
+index 17ba98c..9994b72 100644
+--- a/files/pure/strata-qwen4-35b-a3b-ud-iq4_xs.json
++++ b/files/patched/strata-qwen4-35b-a3b-ud-iq4_xs.json
+@@ -25,7 +25,9 @@
+   "--kv-resident",
+   "32768",
+   "--vram-reserve-mib",
+-  "512"
++  "512",
++  "--eos-ids",
++  "248046"
+  ],
+  "cwd": "C:\\Users\\KAIRON\\AppData\\Local\\Strata\\components\\control\\0.1.78",
+  "tokenizer": "D:\\Dream\\Restore\\lmstudio\\models\\packs\\qwen4-35b-a3b-ud-iq4_xs\\tokenizer",
+@@ -53,7 +55,8 @@
+  "gpu": 0,
+  "gpus_asked": true,
+  "shape_title": "Qwen Qwen4-35B-A3B",
+- "reasoning_loop_recovery": true,
++ "reasoning_loop_recovery": "stop",
++ "reasoning_budget_tokens": 16384,
+  "ui_context_chosen": true,
+  "ui_resource_baseline": {},
+  "ui_resource_profile": "performance",
+@@ -89,7 +92,9 @@
+   "--kv-resident",
+   "32768",
+   "--vram-reserve-mib",
+-  "512"
++  "512",
++  "--eos-ids",
++  "248046"
+  ],
+  "state_epoch": 1
+ }

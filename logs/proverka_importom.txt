@@ -1,0 +1,9 @@
+Проверка правок импортом (checks\proverka_importom.py, python оболочки Страта, 11.12.2026 12:44)
+
+EOS_IDS диалекта: (248046,)
+--eos в списке разрешённых: True
+--eos-ids в списке разрешённых: True
+--eos-ids в «скрытых» (gated): False
+
+код возврата python: 0
+Потолок думок читает не семейный модуль, а общий код: serve\server.py строки 10452-10455 читают cfg с ключом reasoning_budget_tokens.
