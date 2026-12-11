@@ -55,7 +55,7 @@
  "gpu": 0,
  "gpus_asked": true,
  "shape_title": "Qwen Qwen4-35B-A3B",
- "reasoning_loop_recovery": "stop",
+ "reasoning_loop_recovery": false,
  "reasoning_budget_tokens": 16384,
  "ui_context_chosen": true,
  "ui_resource_baseline": {},
